@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honeyman — India's No.1 Pure Natural Honey Brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --honey:#FFB627;
+    --honey-deep:#F2860C;
+    --ink:#1C1710;
+    --cream:#FFF6E2;
+    --pink:#FF4D8D;
+    --lime:#C6F135;
+    --teal:#1FB6A6;
+    --white:#FFFFFF;
+    --font-display:'Fredoka', sans-serif;
+    --font-body:'DM Sans', sans-serif;
+    --hard-shadow: 7px 7px 0 var(--ink);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  ::selection{background:var(--pink);color:var(--white);}
+  h1,h2,h3,.logo-text{font-family:var(--font-display);}
+
+  /* fallback for broken images: colored gradient block with emoji */
+  .stock-img{position:relative;background:linear-gradient(135deg,var(--honey),var(--pink));}
+  .stock-img img{width:100%;height:100%;object-fit:cover;}
+  .stock-img.broken img{display:none;}
+  .stock-img .fallback-emoji{
+    display:none;position:absolute;inset:0;align-items:center;justify-content:center;
+    font-size:48px;
+  }
+  .stock-img.broken .fallback-emoji{display:flex;}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 6vw;}
+  section{position:relative;padding:100px 0;}
+
+  /* honeycomb texture strip */
+  .comb-divider{
+    height:34px;width:100%;
+    background-image:radial-gradient(circle at 50% 50%, transparent 9px, var(--ink) 9.5px, var(--ink) 10px, transparent 10.5px);
+    background-size:30px 30px;
+    background-position:0 -10px;
+    opacity:0.08;
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--cream);
+    border-bottom:4px solid var(--ink);
+    padding:18px 6vw;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo-text{font-size:26px;font-weight:700;letter-spacing:-0.01em;}
+  .logo-text .dot{color:var(--pink);}
+  nav ul{list-style:none;display:flex;gap:30px;}
+  nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;position:relative;}
+  nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:3px;background:var(--pink);transition:width 0.25s;}
+  nav a:hover::after{width:100%;}
+  .btn{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    background:var(--ink);color:var(--honey);
+    padding:12px 26px;border:3px solid var(--ink);border-radius:100px;
+    text-decoration:none;display:inline-block;
+    box-shadow:5px 5px 0 var(--pink);
+    transition:transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--pink);}
+  .btn.alt{background:var(--honey);color:var(--ink);box-shadow:5px 5px 0 var(--ink);}
+  .btn.alt:hover{box-shadow:8px 8px 0 var(--ink);}
+  .menu-toggle{display:none;background:none;border:none;font-size:26px;cursor:pointer;}
+
+  /* HERO */
+  .hero{padding-top:70px;overflow:visible;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;}
+  .sticker{
+    display:inline-block;background:var(--lime);border:3px solid var(--ink);border-radius:100px;
+    padding:8px 18px;font-weight:700;font-size:13px;letter-spacing:0.03em;text-transform:uppercase;
+    transform:rotate(-4deg);box-shadow:4px 4px 0 var(--ink);margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(40px,6vw,72px);line-height:1.02;font-weight:700;
+  }
+  .hero h1 .swirl{
+    color:var(--honey-deep);
+    -webkit-text-stroke:2px var(--ink);
+    position:relative;
+  }
+  .hero p.lede{margin-top:22px;font-size:19px;max-width:480px;color:#3a2f1e;font-weight:500;}
+  .hero-actions{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap;}
+  .hero-visual{position:relative;}
+  .hero-photo{
+    border:4px solid var(--ink);border-radius:32px;overflow:hidden;
+    box-shadow:12px 12px 0 var(--honey);
+    aspect-ratio:1/1;transform:rotate(3deg);
+  }
+  .badge-float{
+    position:absolute;background:var(--white);border:3px solid var(--ink);border-radius:50%;
+    width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1.15;
+    box-shadow:5px 5px 0 var(--ink);transform:rotate(-8deg);
+  }
+  .badge-float span{display:block;font-size:22px;color:var(--pink);}
+  .badge-1{top:-30px;left:-30px;}
+  .badge-2{bottom:-24px;right:-20px;background:var(--lime);transform:rotate(10deg);}
+
+  /* MARQUEE */
+  .marquee-wrap{
+    background:var(--ink);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+    padding:16px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee{display:inline-block;animation:marquee 22s linear infinite;}
+  .marquee span{
+    font-family:var(--font-display);font-size:18px;color:var(--honey);
+    margin-right:40px;text-transform:uppercase;letter-spacing:0.03em;
+  }
+  .marquee span.alt{color:var(--pink);}
+  @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* SECTION HEAD */
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .tag{
+    display:inline-block;background:var(--pink);color:var(--white);font-weight:700;
+    padding:6px 16px;border-radius:100px;font-size:13px;text-transform:uppercase;
+    letter-spacing:0.05em;margin-bottom:16px;transform:rotate(-2deg);
+  }
+  .section-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:700;line-height:1.05;}
+  .section-head h2 .u{text-decoration:underline;text-decoration-color:var(--honey);text-decoration-thickness:6px;text-underline-offset:6px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
+  .about-photo{border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:var(--hard-shadow);aspect-ratio:4/5;}
+  .about-copy p{margin-bottom:16px;font-size:17px;color:#3a2f1e;}
+  .about-copy strong{color:var(--ink);background:var(--honey);padding:0 4px;border-radius:4px;}
+  .stat-row{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap;}
+  .stat{}
+  .stat b{font-family:var(--font-display);font-size:32px;display:block;color:var(--pink);}
+  .stat span{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#5a4c33;}
+
+  /* PRODUCT ECOSYSTEM */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .product-card{
+    background:var(--white);border:3px solid var(--ink);border-radius:22px;overflow:hidden;
+    box-shadow:6px 6px 0 var(--ink);transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .product-card:nth-child(even){transform:rotate(1.4deg);}
+  .product-card:nth-child(odd){transform:rotate(-1.4deg);}
+  .product-card:hover{transform:translate(-4px,-4px) rotate(0deg);box-shadow:10px 10px 0 var(--pink);}
+  .product-photo{aspect-ratio:4/3;overflow:hidden;border-bottom:3px solid var(--ink);}
+  .product-photo img{width:100%;height:100%;object-fit:cover;}
+  .product-body{padding:20px;}
+  .product-body h4{font-family:var(--font-display);font-size:18px;margin-bottom:8px;}
+  .product-body p{font-size:14px;color:#4a3d28;}
+
+  /* CAFE SPLIT */
+  .cafe-section{background:var(--ink);color:var(--cream);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);}
+  .cafe-section .section-head h2{color:var(--cream);}
+  .cafe-section .section-head .tag{background:var(--honey);color:var(--ink);}
+  .cafe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .cafe-card{
+    background:#2a2318;border:3px solid var(--honey);border-radius:20px;overflow:hidden;
+  }
+  .cafe-photo{aspect-ratio:3/2;overflow:hidden;}
+  .cafe-photo img{width:100%;height:100%;object-fit:cover;}
+  .cafe-body{padding:22px;}
+  .cafe-body h4{font-family:var(--font-display);color:var(--honey);font-size:19px;margin-bottom:8px;}
+  .cafe-body p{font-size:14px;color:#d9cbb0;}
+
+  /* FRANCHISE CTA */
+  .franchise{
+    background:var(--honey);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+    text-align:center;
+  }
+  .franchise h2{font-size:clamp(32px,5vw,54px);max-width:800px;margin:0 auto 20px;}
+  .franchise p{max-width:600px;margin:0 auto 36px;font-size:18px;font-weight:500;}
+  .franchise-stats{
+    display:flex;justify-content:center;gap:60px;margin-top:56px;flex-wrap:wrap;
+  }
+  .franchise-stats .stat b{color:var(--ink);}
+  .franchise-stats .stat span{color:#5a4c33;}
+
+  /* SUSTAINABILITY BANNER */
+  .sustain{
+    display:flex;align-items:center;gap:40px;background:var(--teal);color:var(--white);
+    border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+  }
+  .sustain-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:50px;align-items:center;}
+  .sustain-photo{border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);aspect-ratio:1/1;transform:rotate(-2deg);}
+  .sustain h2{font-size:clamp(28px,4vw,42px);margin-bottom:16px;}
+  .sustain p{font-size:17px;max-width:520px;}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--cream);padding:80px 0 34px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 0.8fr 0.8fr 1fr;gap:44px;margin-bottom:56px;}
+  footer h3{font-family:var(--font-display);color:var(--honey);font-size:19px;margin-bottom:18px;}
+  footer .logo-text{color:var(--cream);margin-bottom:14px;}
+  footer p{color:#c9baa0;font-size:14px;line-height:1.7;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px;}
+  footer a{color:#c9baa0;text-decoration:none;font-size:14px;}
+  footer a:hover{color:var(--honey);}
+  .bottom-bar{
+    display:flex;justify-content:space-between;border-top:2px solid #3a3020;padding-top:26px;
+    font-size:13px;color:#8a7a5e;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .menu-toggle{display:block;}
+    .hero-grid, .about-grid, .sustain-grid{grid-template-columns:1fr;}
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+    .cafe-grid{grid-template-columns:1fr;}
+    .franchise-stats{gap:30px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .badge-float{width:84px;height:84px;font-size:11px;}
+    .badge-float span{font-size:18px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">Honey<span class="dot">man</span></div>
+  <nav>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#cafe">Café</a></li>
+      <li><a href="#franchise">Franchise</a></li>
+    </ul>
+  </nav>
+  <a href="#franchise" class="btn">Get a Franchise</a>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="sticker">🍯 India's No.1 Honey Brand</div>
+      <h1>Sweet Without <br class="only-desktop"><span class="swirl">Sugar.</span><br>Pure Since <span class="swirl">Day One.</span></h1>
+      <p class="lede">Honeyman swaps refined sugar for pure natural honey across 200+ products — from ice creams and cafés to jams, mithai and wellness picks. Same indulgence, zero guilt.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn">Explore Products</a>
+        <a href="#franchise" class="btn alt">Join Us →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo stock-img">
+        <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="Honey being drizzled" onerror="this.parentElement.classList.add('broken')">
+        <div class="fallback-emoji">🍯</div>
+      </div>
+      <div class="badge-float badge-1">200+<span>Honey SKUs</span></div>
+      <div class="badge-float badge-2">25+<span>Stores Live</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>No Bees. No Food. No Future.</span>
+    <span class="alt">Pure Honey, Zero Refined Sugar</span>
+    <span>Ice Creams · Cafés · Chai Plus</span>
+    <span class="alt">FOFO Franchise Model</span>
+    <span>No Bees. No Food. No Future.</span>
+    <span class="alt">Pure Honey, Zero Refined Sugar</span>
+    <span>Ice Creams · Cafés · Chai Plus</span>
+    <span class="alt">FOFO Franchise Model</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo stock-img">
+      <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=800&q=80" alt="Bee on honeycomb" onerror="this.parentElement.classList.add('broken')">
+      <div class="fallback-emoji">🐝</div>
+    </div>
+    <div class="about-copy">
+      <div class="section-head" style="margin-bottom:24px;">
+        <div class="tag">Our Story</div>
+        <h2>Built by a Honey <span class="u">Record-Breaker</span></h2>
+      </div>
+      <p>Honeyman was founded on a simple belief: <strong>honey can replace refined sugar</strong> in almost anything we eat. Our founder once exported a full trainload of honey in a single day — and channeled that same obsession into building India's most trusted natural-honey brand.</p>
+      <p>Today, Honeyman runs a fast-growing ecosystem of cafés, ice cream counters, and FMCG products — every single one sweetened exclusively with pure, natural honey.</p>
+      <div class="stat-row">
+        <div class="stat"><b>150+</b><span>Franchise Partners</span></div>
+        <div class="stat"><b>200+</b><span>Honey-Based SKUs</span></div>
+        <div class="stat"><b>40 Yrs</b><span>Honey Legacy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" style="background:#FFF0CC;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">World of Honeyman</div>
+      <h2>One Brand, <span class="u">Endless</span> Honey Goodness</h2>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=500&q=80" alt="Honeycomb jar" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🍯</div>
+        </div>
+        <div class="product-body"><h4>Pure Honey</h4><p>Raw, unprocessed honey sourced straight from the hive to your table.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1541599468348-e96984315921?auto=format&fit=crop&w=500&q=80" alt="Ice cream scoops" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🍨</div>
+        </div>
+        <div class="product-body"><h4>Honey Ice Creams</h4><p>The world's first ice cream range sweetened only with honey.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" alt="Jam jars" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🫙</div>
+        </div>
+        <div class="product-body"><h4>Jams & Spreads</h4><p>Peanut butter, marmalades and sauces made healthier with honey.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1584270354949-1b26e75789a1?auto=format&fit=crop&w=500&q=80" alt="Cookies and sweets" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🍪</div>
+        </div>
+        <div class="product-body"><h4>Mithai & Cookies</h4><p>Festive mithai, roasted makhana and cookies, guilt-free.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=500&q=80" alt="Herbal wellness tea" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🌿</div>
+        </div>
+        <div class="product-body"><h4>Wellness & Ayurveda</h4><p>Chyawanprash, immunity boosters and herbal wellness teas.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" alt="Natural skincare" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🧴</div>
+        </div>
+        <div class="product-body"><h4>Mellifera Beauty</h4><p>Honey-powered skincare and personal care essentials.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1607247499518-3d9e2e5be7d8?auto=format&fit=crop&w=500&q=80" alt="Gift hamper" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🎁</div>
+        </div>
+        <div class="product-body"><h4>Curated Gifting</h4><p>Premium honey hampers for personal and corporate occasions.</p></div>
+      </div>
+      <div class="product-card">
+        <div class="product-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=500&q=80" alt="Chocolates" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🍫</div>
+        </div>
+        <div class="product-body"><h4>Chocolates & Kombucha</h4><p>Fermented drinks and chocolates, sweetened the honey way.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cafe" class="cafe-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="tag">Café Honeyman</div>
+      <h2>Where Every Cup Gets a <span class="u">Honey</span> Twist</h2>
+    </div>
+    <div class="cafe-grid">
+      <div class="cafe-card">
+        <div class="cafe-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Cafe coffee" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">☕</div>
+        </div>
+        <div class="cafe-body"><h4>Hot & Cold Brews</h4><p>Coffees and chai served with honey sachets instead of sugar.</p></div>
+      </div>
+      <div class="cafe-card">
+        <div class="cafe-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1620921575996-8988a89ad9d1?auto=format&fit=crop&w=600&q=80" alt="Cafe desserts" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🧁</div>
+        </div>
+        <div class="cafe-body"><h4>Bakery & Desserts</h4><p>A curated dessert menu inspired by family recipes and honey experiments.</p></div>
+      </div>
+      <div class="cafe-card">
+        <div class="cafe-photo stock-img">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Cafe interior seating" onerror="this.parentElement.classList.add('broken')">
+          <div class="fallback-emoji">🪑</div>
+        </div>
+        <div class="cafe-body"><h4>Chai Plus Lounges</h4><p>Premium café formats built for a relaxed, honey-forward hangout.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sustain">
+  <div class="wrap sustain-grid">
+    <div class="sustain-photo stock-img">
+      <img src="https://images.unsplash.com/photo-1558642084-fd07fae5282e?auto=format&fit=crop&w=600&q=80" alt="Bee keeper with honeycomb frame" onerror="this.parentElement.classList.add('broken')">
+      <div class="fallback-emoji">🐝</div>
+    </div>
+    <div>
+      <div class="section-head" style="margin-bottom:20px;">
+        <div class="tag" style="background:var(--ink);">Sustainability First</div>
+        <h2>No Bees. No Food.<br>No Future.</h2>
+      </div>
+      <p>Every jar we sell supports ethical beekeeping and pollinator health. Protecting bee populations isn't a side note for us — it's the whole point, because a honey brand is only as strong as the hives behind it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="franchise" class="franchise">
+  <div class="wrap">
+    <div class="tag" style="background:var(--ink);color:var(--honey);">Franchise Owned, Franchise Operated</div>
+    <h2>Bring The Honey Revolution To Your City</h2>
+    <p>From ice cream carts to flagship "World of Honeyman" stores — pick the format that fits your ambition and plug into a brand that's already scaling nationwide.</p>
+    <a href="#" class="btn">Enquire About a Franchise</a>
+    <div class="franchise-stats">
+      <div class="stat"><b>150+</b><span>Franchise Partners</span></div>
+      <div class="stat"><b>200+</b><span>Products</span></div>
+      <div class="stat"><b>₹4,000 Cr</b><span>Honey Market Opportunity</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-text">Honey<span class="dot" style="color:var(--honey);">man</span></div>
+        <p>India's largest ecosystem of refined-sugar-free products — all sweetened purely with natural honey.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#cafe">Café</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Business</h3>
+        <ul>
+          <li><a href="#franchise">Franchise</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">Corporate Gifting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get In Touch</h3>
+        <p>Gurgaon, India<br>hello@honeyman.in</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <div>© 2026 Honeyman Foods Pvt. Ltd.</div>
+      <div>No Bees. No Food. No Future.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
